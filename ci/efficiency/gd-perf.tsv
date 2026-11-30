@@ -1,0 +1,23 @@
+# gd-perf
+# Baselines only shrink: scripts/<gate> --update lowers or drops entries and refuses to add.
+addons/gs_report/core/gs_report_evidence_ring.gd::<members>::untyped_array	1
+addons/gs_report/core/gs_report_evidence_ring.gd::add::alloc	1
+addons/gs_report/core/gs_report_evidence_ring.gd::snapshot::alloc	1
+addons/gs_report/core/gs_report_evidence_ring.gd::snapshot::untyped_array	1
+addons/gs_report/core/gs_report_form.gd::build::untyped_array	1
+addons/gs_report/core/gs_report_form.gd::clean::string_build	1
+addons/gs_report/core/gs_report_limiter.gd::<members>::untyped_array	1
+addons/gs_report/core/gs_report_limiter.gd::check::alloc	1
+addons/gs_report/core/gs_report_limiter.gd::check::string_build	3
+addons/gs_report/core/gs_report_limiter.gd::check::untyped_array	1
+addons/gs_report/core/gs_report_limiter.gd::record::alloc	3
+addons/gs_report/core/gs_report_limiter.gd::record::untyped_array	2
+addons/gs_report/core/gs_report_outbox.gd::load_array::untyped_array	2
+addons/gs_report/core/gs_report_outbox.gd::peek::untyped_array	1
+addons/gs_report/core/gs_report_outbox.gd::push::string_build	1
+addons/gs_report/core/gs_report_outbox.gd::push::untyped_array	1
+addons/gs_report/core/gs_report_outbox.gd::to_array::untyped_array	1
+addons/gs_report/runtime/gs_report.gd::_submit::alloc	1
+addons/gs_report/runtime/gs_report.gd::_submit::string_build	2
+addons/gs_report/runtime/gs_report.gd::_submit::untyped_array	3
+addons/gs_report/runtime/gs_report.gd::submit::untyped_array	1
