@@ -1,4 +1,4 @@
-[![GameSpice Report - GameSpice addon](docs/banner.png)](https://moddingcommunity.com/a/151-gs-report)
+[![GameSpice Report - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/report/main/docs/banner.png)](https://moddingcommunity.com/a/151-gs-report)
 
 Godot 4.7+ addon for player reports and bug reports: a report form model, evidence capture (log ring, screenshot, replay clip reference), rate limits, and hand-off to GameSpice Moderation and the TMC backbone. Part of the GameSpice addon family.
 
