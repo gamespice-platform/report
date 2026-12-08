@@ -6,10 +6,26 @@ A player who reports someone, or a bug, should have it land with enough context 
 
 Passed reports wait in `report.outbox` (`GSReportOutbox`) until the game delivers them: `peek(n)`, send, then `ack(n)`. `to_array()` and `load_array()` let GameSpice Save keep the box across sessions, so an offline report is not lost. A full box (`outbox_max`, 0 is unlimited) refuses the new report with a quota error instead of dropping one.
 
-## Install
+## What it does
+
+| Feature | State |
+| --- | --- |
+| Report form model with `player` and `bug` kinds | Works |
+| Evidence: log ring, screenshot reference, replay clip reference | Works |
+| Rate limits: cooldown, per-hour cap, duplicate window | Works |
+| Over-length text refused, not cut | Works |
+| Hand-off to GameSpice Moderation and the backbone | Works |
+| Sending the report | Not here: your game's client delivers it |
+
+## Install / Getting started
 
 1. Copy `addons/gs_report/` and `addons/gs_core/` into your project.
 2. Enable GameSpice Report in *Project > Project Settings > Plugins*.
+
+```bash
+git clone https://github.com/gamespice-platform/report
+cp -r report/addons/gs_report your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Quick start
 
