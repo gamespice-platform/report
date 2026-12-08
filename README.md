@@ -72,10 +72,6 @@ godot --headless --path . res://examples/report_selftest.tscn
 
 The self-test is offline and exits non-zero on any failure.
 
-## Status
-
-A GameSpice addon under the MIT licence, built with Claude Code. `report_selftest` is the headless scene and runs offline. [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers, but none of them has picked up this one yet. Please report bugs by opening an issue.
-
 ## Used by
 
 ### Zee's Games
@@ -86,11 +82,7 @@ No shipped game uses it yet; the example scene (`report_selftest`) shows it.
 
 The whole collection is at [zeesgames.com](https://zeesgames.com).
 
-## Licence
-
-MIT. See [LICENSE](LICENSE). Only the TMC back-end web infrastructure is not open source.
-
-## Status: work in progress
+## Status
 
 GameSpice is large and still a big work in progress, in active development. A lot of it works, but it is not ready for general use yet. APIs, addon versions and layouts can change, so expect rough edges and breaking changes. No dates are promised.
 
@@ -98,6 +90,11 @@ It is also a very large codebase: 94 public repositories in this organisation, m
 
 - Works today: Godot 4.7+ addon for player reports and bug reports: a report form model, evidence capture (log ring, screenshot, replay clip reference), rate limits, and hand-off to GameSpice Moderation and the TMC backbone.
 - Tested: headless suite `report_selftest.tscn`.
-- In use: games in Zee's Games run it on live servers.
 - Not ready: the API is still moving; the latest tag is `v0.2.1` and any tag can still bring breaking changes.
 - Problems and plans: [issue tracker](https://github.com/gamespice-platform/report/issues).
+
+A GameSpice addon under the MIT licence, built with Claude Code. `report_selftest` is the headless scene and runs offline. [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers, but none of them has picked up this one yet. Please report bugs by opening an issue.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Only the TMC back-end web infrastructure is not open source.
