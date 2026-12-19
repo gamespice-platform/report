@@ -8,7 +8,12 @@ signal submitted(report: Dictionary)
 ## A report was refused. [param reason] is the message a player can be shown.
 signal rejected(reason: String, code: String)
 
+## The registry name a scoreboard's row menu (GameSpice Menu) finds this node by, to call [method submit] with a player report.
+const SERVICE := &"gs_report"
+
 @export var config: GSReportConfig = null
+## Register under [constant SERVICE] on entering the tree.
+@export var register_service: bool = true
 
 var form: GSReportForm
 var evidence: GSReportEvidenceRing
@@ -26,6 +31,8 @@ func _ready() -> void:
 	evidence = GSReportEvidenceRing.new(config.evidence_lines)
 	limiter = GSReportLimiter.new(config)
 	outbox = GSReportOutbox.new(config.outbox_max)
+	if register_service and is_inside_tree() and not Engine.is_editor_hint():
+		GSRegistry.register(SERVICE, self)
 
 
 ## Adds a line to the evidence ring; the game's log handler calls this.

@@ -5,7 +5,7 @@ extends Node
 ## aborts a section and not the run.
 
 const EXPECTED_SECTIONS := 7
-const EXPECTED_CHECKS := 52
+const EXPECTED_CHECKS := 55
 
 var _passed := 0
 var _failed := 0
@@ -182,6 +182,16 @@ func _outbox() -> void:
 	n.outbox.ack(1)
 	_check(n.submit(f, 3.0).ok, "room again after delivery")
 	n.free()
+	var g := GSReport.new()
+	cfg.outbox_max = 0
+	g.config = cfg
+	add_child(g)
+	var svc := GSRegistry.get_service(GSReport.SERVICE)
+	_check(svc == g and svc.has_method(&"submit"), "an in-tree node registers as gs_report with submit")
+	_check(bool((svc.call(&"submit", {"reporter": "a", "kind": "player", "category": "scoreboard", "target": "b", "text": "x"}, 9.0) as GSResult).ok), "the scoreboard's report fields pass the form", "kind player")
+	remove_child(g)
+	_check(GSRegistry.get_service(GSReport.SERVICE) == null, "and unregisters on leaving the tree")
+	g.free()
 	cfg.outbox_max = -1
 	_check(not cfg.validate().ok, "a negative limit is refused")
 	_sections += 1
